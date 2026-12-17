@@ -1,5 +1,7 @@
 # Employee Management System
 
+![Java Tests](https://github.com/qwweretwyufvkcvnj/employee-management-system/actions/workflows/test.yml/badge.svg)
+
 An original, AI-assisted learning project for employee record management using Java 21 and Spring Boot. Includes a REST API and a responsive browser dashboard.
 
 ## Features
