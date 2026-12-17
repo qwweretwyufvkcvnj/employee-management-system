@@ -1,78 +1,289 @@
 # Employee Management System
 
 ![Java Tests](https://github.com/qwweretwyufvkcvnj/employee-management-system/actions/workflows/test.yml/badge.svg)
+![Java](https://img.shields.io/badge/Java-21-ED8B00?style=flat-square)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.8-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-3.9+-C71A36?style=flat-square)
+![Database](https://img.shields.io/badge/Database-H2%20%7C%20MySQL-blue?style=flat-square)
 
-An original, AI-assisted learning project for employee record management using Java 21 and Spring Boot. Includes a REST API and a responsive browser dashboard.
+## 📌 Project Overview
 
-## Features
+A full-stack Employee Management System built using Java 21, Spring Boot, Spring Data JPA and REST APIs.
 
-- Add, view, update and delete employees.
-- Search by name, email or job title; filter by department.
-- View employee counts, active employees and departments.
-- Validate input, handle missing records and prevent duplicate email addresses.
-- Persist records in H2 by default; optional MySQL connection.
-- Automated integration tests and a GitHub Actions workflow.
+The application provides a responsive dashboard for managing employee records, performing CRUD operations, searching employees and filtering by department.
 
-## Requirements
+## 🚀 Features
+
+- Add, view, update and delete employee records.
+- Search employees by name, email or job title.
+- Filter employees by department.
+- View total employees, active employees and department counts.
+- Input validation and global exception handling.
+- Duplicate email detection.
+- Persistent database storage.
+- H2 database with optional MySQL support.
+- Automated integration testing.
+- GitHub Actions continuous integration.
+- Responsive user interface.
+
+## 🛠️ Technology Stack
+
+| Category | Technology |
+|---|---|
+| Programming Language | Java 21 |
+| Backend Framework | Spring Boot 3.5.8 |
+| Data Access | Spring Data JPA, Hibernate |
+| Database | H2, optional MySQL |
+| Frontend | HTML, CSS, JavaScript |
+| API | REST API |
+| Testing | JUnit, Spring Boot Test, MockMvc |
+| Build Tool | Maven |
+| Version Control | Git, GitHub |
+| CI | GitHub Actions |
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[Frontend Dashboard] --> B[REST Controller]
+    B --> C[Service Layer]
+    C --> D[JPA Repository]
+    D --> E[(Database)]
+    B --> F[Global Exception Handler]
+```
+
+The application follows a layered architecture that separates presentation, business logic and database operations.
+
+## 📂 Project Structure
+
+```text
+employee-management-system/
+├── .github/
+│   └── workflows/
+│       └── test.yml
+├── src/
+│   ├── main/
+│   │   ├── java/com/manireddy/employees/
+│   │   │   ├── EmployeeApplication.java
+│   │   │   ├── Employee.java
+│   │   │   ├── EmployeeController.java
+│   │   │   ├── EmployeeService.java
+│   │   │   ├── EmployeeRepository.java
+│   │   │   ├── EmployeeRequest.java
+│   │   │   └── ApiExceptionHandler.java
+│   │   └── resources/
+│   │       ├── static/
+│   │       │   ├── index.html
+│   │       │   ├── styles.css
+│   │       │   └── app.js
+│   │       ├── application.properties
+│   │       └── application-mysql.properties
+│   └── test/
+│       └── java/com/manireddy/employees/
+│           └── EmployeeApiTest.java
+├── .gitignore
+├── pom.xml
+└── README.md
+```
+
+## 🔗 REST API Endpoints
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/employees | Retrieve all employees |
+| GET | /api/employees/{id} | Retrieve employee by ID |
+| POST | /api/employees | Create a new employee |
+| PUT | /api/employees/{id} | Update an existing employee |
+| DELETE | /api/employees/{id} | Delete an employee |
+
+### Search and Filter
+
+```text
+GET /api/employees?search=rahul
+GET /api/employees?department=Engineering
+```
+
+### Sample JSON Request
+
+```json
+{
+  "name": "Demo Employee",
+  "email": "demo@example.com",
+  "department": "Engineering",
+  "jobTitle": "Java Developer",
+  "hireDate": "2026-12-01",
+  "status": "ACTIVE"
+}
+```
+
+### HTTP Status Codes
+
+| Status Code | Description |
+|---|---|
+| 200 | Successful request |
+| 201 | Employee created successfully |
+| 204 | Employee deleted successfully |
+| 400 | Invalid input |
+| 404 | Employee not found |
+| 409 | Duplicate email or data conflict |
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
 
 - JDK 21
-- Apache Maven 3.9+
-- MySQL only if using the optional MySQL profile
+- Apache Maven 3.9 or later
+- Git
+- VS Code or IntelliJ IDEA
 
-## Run locally
+### Step 1: Clone the Repository
 
-Open the folder containing `pom.xml` in VS Code. In the terminal:
+```bash
+git clone https://github.com/qwweretwyufvkcvnj/employee-management-system.git
+```
 
-```powershell
+### Step 2: Navigate to the Project
+
+```bash
+cd employee-management-system
+```
+
+### Step 3: Verify Java and Maven
+
+```bash
 java -version
 mvn -version
+```
+
+### Step 4: Run Automated Tests
+
+```bash
 mvn clean test
+```
+
+### Step 5: Start the Application
+
+```bash
 mvn spring-boot:run
 ```
 
-Open http://localhost:8080 in a browser. Start with **Add employee**. Data is saved in the local `data/` folder, which Git ignores. Stop the application with Ctrl+C.
+Open your browser and navigate to:
 
-## Architecture
+http://localhost:8080
 
-Browser → REST controller → service → Spring Data JPA repository → database.
+The application uses a persistent H2 database by default. No external database installation is required for the default configuration.
 
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| GET | /api/employees | List records; optional search and department parameters |
-| GET | /api/employees/{id} | View one record |
-| POST | /api/employees | Create a record |
-| PUT | /api/employees/{id} | Update a record |
-| DELETE | /api/employees/{id} | Delete a record |
+Database files are stored in the local `data/` directory and excluded from Git.
 
-Example POST JSON:
+## 🗄️ Optional MySQL Configuration
 
-```json
-{"name":"Demo Employee","email":"demo@example.com","department":"Engineering","jobTitle":"Developer","hireDate":"2020-01-01","status":"ACTIVE"}
+Create the database:
+
+```sql
+CREATE DATABASE employee_management;
 ```
 
-The API returns 201 for a successful creation, 204 for deletion, 400 for validation errors, 404 for missing records and 409 for duplicate email addresses.
+Create a dedicated MySQL account with appropriate database permissions.
 
-## Optional MySQL setup
-
-Create a database named `employee_management` and a dedicated MySQL account with rights to that database. Set these environment variables in PowerShell (replace the placeholders locally):
+Set your local database environment variables in PowerShell:
 
 ```powershell
 $env:DB_URL="jdbc:mysql://localhost:3306/employee_management"
 $env:DB_USERNAME="your_local_username"
 $env:DB_PASSWORD="your_local_password"
+```
+
+Run the application with the MySQL profile:
+
+```powershell
 mvn spring-boot:run "-Dspring-boot.run.profiles=mysql"
 ```
 
-Never commit credentials. The application uses automatic schema updates for local learning, not production migrations.
+Never commit database passwords or other credentials to GitHub.
 
-## Tests
+The optional MySQL configuration has not yet been independently tested.
 
-Run `mvn clean verify`. The integration tests use a separate in-memory H2 database and cover CRUD, search, duplicate email and validation. Test execution and MySQL behavior should be verified on your machine before claiming successful results.
+## 🧪 Testing and Verification
 
-## Scope and next steps
+### Automated Test Results
 
-This is a local portfolio demo, not a production HR system: no login or authorization, no pagination, and no audit history. Do not enter real employee personal information or expose the application publicly. Search filtering is in memory for simplicity; a future version should use database queries and pagination. Add Spring Security and proper database migrations before any hosted deployment.
+| Verification | Result |
+|---|---|
+| Integration Tests | 3 Passed |
+| Test Failures | 0 |
+| Test Errors | 0 |
+| Skipped Tests | 0 |
+| GitHub Actions Workflow | Passed |
+| Manual Functional Checks | 6 Passed |
 
-## Development note
+### Manual Testing Checklist
 
-Created with AI assistance as a starting project for hands-on learning. Review the code, run and test it locally, and document your own improvements before presenting it in interviews.
+- [x] Add employee records
+- [x] Search employees
+- [x] Filter by department
+- [x] Update employee information
+- [x] Verify database persistence after refreshing
+- [x] Delete employee records
+
+The automated integration tests cover CRUD operations, search, duplicate email handling and input validation.
+
+## 🔄 Continuous Integration
+
+GitHub Actions automatically builds and tests the application when code is pushed or a pull request is created.
+
+The workflow uses Java 21 and Maven to execute:
+
+```bash
+mvn -B verify
+```
+
+[View GitHub Actions Workflow](https://github.com/qwweretwyufvkcvnj/employee-management-system/actions)
+
+## 📚 Skills Demonstrated
+
+- Java and Object-Oriented Programming
+- Spring Boot application development
+- REST API design
+- Layered software architecture
+- Dependency injection
+- Spring Data JPA and Hibernate
+- Database persistence
+- Exception handling and input validation
+- Automated integration testing
+- Git and GitHub workflows
+- Continuous integration
+
+## 🔮 Future Improvements
+
+- Spring Security authentication and authorization.
+- Role-based access control.
+- JWT authentication.
+- Database-level pagination and searching.
+- Employee audit history.
+- Database migration management.
+- Docker support.
+- Cloud deployment.
+
+## 📝 Project Scope
+
+This application is a local learning and portfolio project, not a production HR platform.
+
+Authentication, authorization, pagination and audit history are not currently implemented. Use fictional employee data when testing and do not expose the application publicly without appropriate security improvements.
+
+## 👨‍💻 Author
+
+**Tarigopula Manikanteswara Reddy**
+
+B.Tech Computer Science and Engineering — Chandigarh University, 2026.
+
+Java | Spring Boot | REST APIs | Backend Development
+
+[GitHub Profile](https://github.com/qwweretwyufvkcvnj)
+
+## Development Note
+
+Created with AI-assisted development for hands-on learning, followed by local execution, automated integration testing, manual functional verification and GitHub Actions validation.
+
+---
+
+Built with Java, Spring Boot and a passion for backend development.
